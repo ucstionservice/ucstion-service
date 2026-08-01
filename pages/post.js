@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
+import Link from "next/link";
 
 export default function Post() {
   const router = useRouter();
@@ -41,7 +42,8 @@ export default function Post() {
 
   return (
     <div className="container">
-      <h2>发布需求</h2>
+      <Link href="/" style={{ fontSize: 13, color: "#666", display: "inline-block", marginBottom: 12 }}>← 返回首页</Link>
+      <h2 style={{ marginTop: 0 }}>发布需求</h2>
       <form onSubmit={submit}>
         {error && <p className="error">{error}</p>}
         <div className="field">

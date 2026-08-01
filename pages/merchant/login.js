@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
+import Link from "next/link";
 
 export default function MerchantLogin() {
   const [mode, setMode] = useState("login");
@@ -47,7 +48,8 @@ export default function MerchantLogin() {
 
   return (
     <div className="container">
-      <h2>{mode === "login" ? "商家登录" : "商家注册"}</h2>
+      <Link href="/" style={{ fontSize: 13, color: "#666", display: "inline-block", marginBottom: 12 }}>← 返回首页</Link>
+      <h2 style={{ marginTop: 0 }}>{mode === "login" ? "商家登录" : "商家注册"}</h2>
       {mode === "register" && (
         <p style={{ fontSize: 13, color: "#666", marginTop: -8, marginBottom: 16 }}>首月免费，之后有单才收月费</p>
       )}

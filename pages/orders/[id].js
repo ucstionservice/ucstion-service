@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
+import Link from "next/link";
+import Header from "../../components/Header";
 import { LEVEL_LABEL } from "../../lib/level";
 
 export default function OrderDetail() {
@@ -90,7 +92,11 @@ export default function OrderDetail() {
 
   return (
     <div className="container">
-      <h2>
+      <Header user={user} title={user?.role === "merchant" ? "商家工作台" : "US 优选服务"} />
+      <Link href={user?.role === "merchant" ? "/merchant" : "/"} style={{ fontSize: 13, color: "#666", display: "inline-block", marginBottom: 12 }}>
+        ← 返回{user?.role === "merchant" ? "工作台" : "首页"}
+      </Link>
+      <h2 style={{ marginTop: 0 }}>
         {order.category?.icon} {order.category?.name}
       </h2>
       <div className="card">
